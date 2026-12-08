@@ -8,14 +8,15 @@ const jobCount = document.getElementById("jobCount");
 
 let searchTimeout;
 let activeJobsController;
+
 async function loadJobs() {
-    // Cancel the previous request, if one exists
+    // Cancel the previous request to prevent stale results
     if (activeJobsController) {
         activeJobsController.abort();
     }
 
-    // Create a controller for the new request
-    activeJobsController = new AbortController();
+    const controller = new AbortController();
+    activeJobsController = controller;
 
     const params = new URLSearchParams({
         fresher_only: "true"
@@ -33,8 +34,8 @@ async function loadJobs() {
 
     try {
         const response = await fetch(`${API_URL}/jobs?${params}`, {
-    signal: activeJobsController.signal
-});
+            signal: controller.signal
+        });
 
         if (!response.ok) {
             throw new Error("Unable to fetch jobs");
@@ -42,21 +43,24 @@ async function loadJobs() {
 
         const jobs = await response.json();
 
+        // Ignore results from an outdated request
+        if (controller.signal.aborted) return;
+
         renderJobs(jobs);
+
     } catch (error) {
-    if (error.name === "AbortError") {
-        return;
-    }
-    console.error(error);
-    jobCount.textContent = "";
+        if (error.name === "AbortError") return;
+
+        console.error("Error loading jobs:", error);
+        jobCount.textContent = "";
+
         jobList.innerHTML = `
             <p class="message">
-                Could not load jobs. Please check that the backend is running.
+                Could not load jobs. Please check your connection and try again.
             </p>
         `;
     }
 }
-
 function renderJobs(jobs) {
     jobCount.textContent = `${jobs.length} jobs found`;
 

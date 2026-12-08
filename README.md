@@ -5,6 +5,15 @@ A Python-based job discovery application built with **FastAPI**, featuring a RES
 **Selected Assignment Track:** Backend  
 **Additional Implementation:** Frontend
 
+## Live Demo
+
+- **Frontend:** https://beep-job-feed-api-frontend.vercel.app/
+- **Backend API:** https://beep-job-feed-api-coral.vercel.app/
+- **API Documentation:** https://beep-job-feed-api-coral.vercel.app/docs
+- **GitHub Repository:** https://github.com/Vijay92892/beep-job-feed-api
+
+> **Note:** This project uses fictional job listings for demonstration and testing. It is not a live job marketplace.
+
 ## Features
 
 ### Backend
@@ -33,6 +42,7 @@ A Python-based job discovery application built with **FastAPI**, featuring a RES
 - **Frontend:** HTML, CSS, JavaScript
 - **Testing:** Pytest, FastAPI TestClient
 - **Data:** JSON
+- **Deployment:** Vercel
 
 ## Project Structure
 
@@ -104,11 +114,10 @@ Interactive API documentation:
 
 ## Run the Frontend
 
-Open the project in VS Code.
-
-1. Install the Live Server extension if it is not already installed.
-2. Open `frontend/index.html`.
-3. Right-click and select **Open with Live Server**.
+1. Open the project in VS Code.
+2. Install the Live Server extension if it is not already installed.
+3. Open `frontend/index.html`.
+4. Right-click and select **Open with Live Server**.
 
 The frontend uses the local API at:
 
@@ -123,70 +132,37 @@ Start the backend before opening the frontend.
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | API health check |
-| GET | `/jobs` | Retrieve and filter jobs |
+| GET | `/jobs` | Retrieve and filter job listings |
 
 ### Query Parameters
 
-| Parameter | Description | Default |
-|---|---|---|
-| `city` | Filter jobs by city | None |
-| `q` | Search within job titles | None |
-| `fresher_only` | Include only fresher-friendly jobs | `true` |
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `city` | String | None | Filter jobs by city |
+| `q` | String | None | Search by partial job title |
+| `fresher_only` | Boolean | `true` | Include only fresher-friendly jobs when enabled |
 
-Input limits:
-- `city`: maximum 80 characters.
-- `q`: maximum 100 characters.
+**Example requests:**
 
-### Example Requests
-
-Get all fresher-friendly jobs:
-
-```http
+```text
 GET /jobs
-```
-
-Filter by city:
-
-```http
 GET /jobs?city=Pune
-```
-
-Search for analyst jobs:
-
-```http
-GET /jobs?q=analyst
-```
-
-Combine city and role filters:
-
-```http
-GET /jobs?city=Pune&q=analyst
-```
-
-Include experienced jobs:
-
-```http
+GET /jobs?q=Data%20Analyst
+GET /jobs?city=Bengaluru&fresher_only=true
 GET /jobs?fresher_only=false
 ```
 
-Results are returned as JSON and sorted by posting date in descending order.
-
 ## Run Tests
 
-Execute the complete test suite:
+Run the automated test suite:
 
 ```bash
 python -m pytest -v
 ```
 
-The test suite includes the original feed tests and additional API tests.
+The tests cover job filtering, city normalization, experience parsing, duplicate detection, and API endpoints.
 
 ## Implementation Notes
 
-See [`NOTES.md`](NOTES.md) for implementation decisions and changes.
+See [NOTES.md](NOTES.md) for a summary of implementation decisions and fixes.
 
-The supplied fictional dataset and original test files have been retained.
-
-## Repository
-
-[Beep Job Feed API — GitHub](https://github.com/Vijay92892/beep-job-feed-api)
