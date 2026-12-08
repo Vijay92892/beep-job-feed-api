@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://beep-job-feed-api-coral.vercel.app";
 
 const searchInput = document.getElementById("searchInput");
 const cityFilter = document.getElementById("cityFilter");
