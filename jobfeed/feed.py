@@ -16,7 +16,7 @@ def search(jobs, city=None, role_contains=None, fresher_only=True):
             if normalize_city(j["city"]).casefold() == target_city
         ]
 
-    if role_contains:
+    if role_contains and role_contains.strip():
         query = role_contains.strip().casefold()
         results = [
             j for j in results

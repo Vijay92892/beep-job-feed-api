@@ -57,3 +57,15 @@ def test_experienced_jobs_are_included():
 
     assert len(jobs) == 3
     assert any(job["experience"] == "5+ years" for job in jobs)
+
+
+def test_whitespace_search_is_ignored():
+    response = client.get(
+        "/jobs",
+        params={"q": "   ", "fresher_only": True}
+    )
+
+    assert response.status_code == 200
+
+    jobs = response.json()
+    assert len(jobs) > 0

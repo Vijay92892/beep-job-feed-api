@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find fresher-friendly jobs across India.">
+    <title>Beep Jobs | Find Your First Job</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">beep<span>.</span>jobs</a>
+        <span class="header-tag">Your career starts here</span>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">YOUR NEXT OPPORTUNITY</p>
+            <h1>Find a job.<br><span>Start your journey.</span></h1>
+            <p class="hero-description">
+                Discover opportunities built for freshers and early-career talent.
+            </p>
+        </section>
+
+        <section class="filters">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search job titles..."
+                aria-label="Search job titles"
+            >
+
+            <select id="cityFilter" aria-label="Filter by city">
+                <option value="">All cities</option>
+            </select>
+        </section>
+
+        <section class="results">
+            <div class="results-heading">
+                <h2>Latest opportunities</h2>
+                <span id="jobCount">Loading jobs...</span>
+            </div>
+
+            <div id="jobList" class="job-list" aria-live="polite">
+                <p class="message">Loading opportunities...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Beep Jobs · Helping freshers take their first step.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

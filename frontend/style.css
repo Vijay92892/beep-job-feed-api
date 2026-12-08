@@ -1,0 +1,236 @@
+
+:root {
+    --primary: #635bff;
+    --primary-dark: #5148e5;
+    --background: #f7f8fc;
+    --surface: #ffffff;
+    --text: #202236;
+    --muted: #777b91;
+    --border: #e8e9f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.header {
+    height: 68px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.header-tag {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.container {
+    width: min(900px, 90%);
+    margin: auto;
+}
+
+.hero {
+    padding: 65px 0 35px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-description {
+    color: var(--muted);
+    margin-top: 16px;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin: 15px 0 42px;
+}
+
+.filters input,
+.filters select {
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 0;
+}
+
+.filters select {
+    width: 180px;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--primary);
+}
+
+.results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.results-heading h2 {
+    font-size: 19px;
+}
+
+#jobCount {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.job-list {
+    display: grid;
+    gap: 13px;
+}
+
+.job-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.job-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(30, 30, 60, 0.06);
+}
+
+.job-card h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.company {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.job-meta span {
+    background: #f1f0ff;
+    color: var(--primary-dark);
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 12px;
+}
+
+.message {
+    color: var(--muted);
+    padding: 25px 0;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 55px 15px 25px;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 5%;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+
+    .filters {
+        flex-direction: column;
+        margin-bottom: 32px;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+        min-height: 48px;
+        padding: 0 16px;
+        font-size: 16px;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+    .results-heading {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .results-heading h2 {
+        font-size: 18px;
+    }
+
+    #jobCount {
+        text-align: right;
+        font-size: 13px;
+    }
+
+    .job-card {
+        padding: 16px;
+    }
+}
